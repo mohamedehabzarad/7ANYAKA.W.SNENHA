@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحنيكة وسنينها — دليل الشعب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #070707;
+  --orange: #FF6B00;
+  --gold: #F5C518;
+  --white: #F0EDE8;
+  --muted: #777;
+  --border: #1A1A1A;
+  --card: #0f0f0f;
+  --green: #22c55e;
+  --red: #ef4444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 900;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.section-sub { color: var(--muted); max-width: 600px; font-size: 0.95rem; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7,7,7,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo { font-size: 1.05rem; font-weight: 900; color: var(--white); letter-spacing: -0.5px; }
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 72vh;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 25% 50%, rgba(255,107,0,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 50% at 80% 20%, rgba(245,197,24,0.04) 0%, transparent 60%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,107,0,0.08); border: 1px solid rgba(255,107,0,0.25);
+  border-radius: 100px; padding: 5px 14px;
+  font-size: 0.78rem; color: var(--orange); font-weight: 700;
+  margin-bottom: 20px; letter-spacing: 0.5px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--orange); border-radius: 50%;
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.7);} }
+.hero-word {
+  font-size: clamp(4.5rem, 11vw, 8.5rem);
+  font-weight: 900; line-height: 0.88; letter-spacing: -3px; color: var(--white);
+}
+.hero-word span { color: var(--orange); display: block; position: relative; }
+.hero-word span::after {
+  content: ''; position: absolute; bottom: 2px; right: 0;
+  width: 100%; height: 5px; background: var(--orange);
+  transform: scaleX(0); transform-origin: right;
+  animation: lineIn 1s 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes lineIn { to { transform: scaleX(1); } }
+.hero-sub { font-size: 1.2rem; font-weight: 700; color: var(--white); opacity: 0.55; margin-top: 12px; }
+.hero-desc {
+  border-right: 2px solid rgba(255,107,0,0.4); padding-right: 24px;
+  animation: fadeUp 1s 0.3s both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+.hero-desc p { font-size: 1.05rem; color: #aaa; margin-bottom: 14px; line-height: 1.9; }
+.hero-desc p strong { color: var(--white); font-weight: 800; }
+.hero-stats { display: flex; gap: 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.hero-stat-num { font-size: 2rem; font-weight: 900; color: var(--orange); line-height: 1; }
+.hero-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.hero-highlight {
+  margin-top: 20px; background: rgba(255,107,0,0.06);
+  border: 1px solid rgba(255,107,0,0.2); border-radius: 10px;
+  padding: 14px 18px; font-size: 0.9rem; color: var(--white); line-height: 1.7;
+}
+.hero-highlight strong { color: var(--orange); font-size: 1.1rem; }
+
+/* ─── QUIZ ─── */
+#quiz { padding: 80px 0; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #0c0c0c 0%, var(--black) 100%); }
+.quiz-header { text-align: center; margin-bottom: 40px; }
+.quiz-title { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+.quiz-subtitle { color: var(--muted); font-size: 0.95rem; }
+.quiz-wrapper { max-width: 680px; margin: 0 auto; }
+.quiz-progress { display: flex; gap: 6px; margin-bottom: 32px; justify-content: center; }
+.quiz-dot { width: 36px; height: 4px; background: var(--border); border-radius: 2px; transition: background 0.4s; }
+.quiz-dot.active { background: var(--orange); }
+.quiz-dot.done { background: rgba(255,107,0,0.35); }
+.quiz-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 36px; min-height: 360px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.quiz-q-num { font-size: 0.78rem; color: var(--orange); font-weight: 700; margin-bottom: 12px; letter-spacing: 2px; }
+.quiz-question { font-size: 1.2rem; font-weight: 700; line-height: 1.65; margin-bottom: 28px; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 18px; cursor: pointer;
+  font-family: 'Tajawal', sans-serif; font-size: 0.95rem; color: var(--white);
+  text-align: right; transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px; width: 100%;
+}
+.quiz-option:hover { border-color: rgba(255,107,0,0.45); background: rgba(255,107,0,0.04); }
+.quiz-option.selected { border-color: var(--orange); background: rgba(255,107,0,0.08); }
+.quiz-option-label {
+  width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 700; color: var(--muted); flex-shrink: 0;
+}
+.quiz-option.selected .quiz-option-label { background: var(--orange); border-color: var(--orange); color: white; }
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.btn { padding: 12px 28px; border-radius: 8px; border: none; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--orange); color: white; }
+.btn-primary:hover { background: #e05500; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--white); border-color: #444; }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; }
+.quiz-result { text-align: center; padding: 20px 0; }
+.result-meter { width: 160px; height: 160px; margin: 0 auto 24px; position: relative; }
+.result-meter svg { transform: rotate(-90deg); }
+.result-circle-bg { fill: none; stroke: var(--border); stroke-width: 10; }
+.result-circle { fill: none; stroke: var(--orange); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.6s cubic-bezier(0.16,1,0.3,1); }
+.result-percent { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.result-num { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+.result-pct { font-size: 0.8rem; color: var(--muted); }
+.result-label { font-size: 1.5rem; font-weight: 900; margin-bottom: 10px; }
+.result-desc { color: var(--muted); font-size: 0.95rem; max-width: 400px; margin: 0 auto 24px; line-height: 1.7; }
+
+/* ─── ORIGIN ─── */
+#origin { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 380px; border-bottom: 1px solid var(--border); }
+.origin-text { padding: 80px 40px 80px 24px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border); }
+.origin-img { position: relative; overflow: hidden; }
+.origin-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35) saturate(0.5); transition: filter 0.5s; }
+.origin-img:hover img { filter: brightness(0.48) saturate(0.7); }
+.origin-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--black) 0%, transparent 45%); }
+.big-word { font-size: 3.8rem; font-weight: 900; line-height: 1; margin-bottom: 16px; letter-spacing: -2px; }
+.origin-etymology { font-size: 0.85rem; color: var(--muted); background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin-top: 16px; line-height: 1.7; }
+.origin-etymology strong { color: var(--gold); }
+
+/* ─── TIMELINE ─── */
+#timeline { padding: 60px 0; border-bottom: 1px solid var(--border); overflow: hidden; }
+.timeline-scroll { overflow-x: auto; padding-bottom: 20px; scrollbar-width: thin; scrollbar-color: var(--orange) var(--border); cursor: grab; user-select: none; }
+.timeline-scroll:active { cursor: grabbing; }
+.timeline-track { display: flex; gap: 0; min-width: max-content; padding: 20px 24px; position: relative; }
+.timeline-track::before { content: ''; position: absolute; top: 50%; right: 24px; left: 24px; height: 1px; background: linear-gradient(to left, transparent, var(--border) 10%, var(--border) 90%, transparent); transform: translateY(-50%); }
+.tl-item { display: flex; flex-direction: column; align-items: center; width: 210px; flex-shrink: 0; position: relative; z-index: 1; }
+.tl-dot { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; border: 3px solid var(--black); box-shadow: 0 0 0 1px var(--orange); margin-bottom: 14px; }
+.tl-year { font-size: 0.75rem; color: var(--orange); font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; }
+.tl-text { font-size: 0.82rem; color: var(--muted); text-align: center; line-height: 1.55; padding: 0 10px; }
+
+/* ─── FUN FACTS ─── */
+#funfacts { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+.bento-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+.bento-item:hover { border-color: rgba(255,107,0,0.28); transform: translateY(-3px); }
+.bento-item.wide { grid-column: span 2; }
+.bento-item::before { content: ''; position: absolute; top: -40px; left: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(255,107,0,0.05) 0%, transparent 70%); border-radius: 50%; }
+.bento-icon { font-size: 2rem; margin-bottom: 10px; }
+.bento-num { font-size: 3rem; font-weight: 900; color: var(--orange); line-height: 1; margin-bottom: 6px; }
+.bento-label { font-size: 0.82rem; color: var(--muted); }
+.bento-text { font-size: 0.95rem; line-height: 1.65; color: #ccc; }
+
+/* ─── DEFINITION ─── */
+#definition { padding: 80px 0; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #0b0b0b, var(--black)); }
+.def-layout { display: grid; grid-template-columns: 2fr 3fr; gap: 60px; align-items: start; }
+.def-quote { font-size: 1.55rem; font-weight: 800; line-height: 1.45; color: var(--white); border-right: 3px solid var(--orange); padding-right: 24px; position: sticky; top: 80px; }
+.def-quote em { color: var(--orange); font-style: normal; }
+.def-content p { margin-bottom: 20px; color: #bbb; font-size: 1rem; line-height: 1.85; }
+.def-content p:first-child { font-size: 1.1rem; color: var(--white); }
+.def-highlight { background: rgba(255,107,0,0.05); border: 1px solid rgba(255,107,0,0.15); border-radius: 10px; padding: 18px 22px; margin: 20px 0; font-size: 0.98rem; color: var(--white); line-height: 1.75; }
+.def-formula { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+
+/* ─── TYPES ─── */
+#types { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 32px; }
+.type-card { background: var(--card); padding: 28px 24px; transition: background 0.3s; position: relative; overflow: hidden; }
+.type-card:hover { background: #141414; }
+.type-card::before { content: ''; position: absolute; bottom: 0; right: 0; width: 70px; height: 70px; background: radial-gradient(circle at bottom right, rgba(255,107,0,0.07), transparent); }
+.type-num { font-size: 0.7rem; color: var(--orange); font-weight: 700; letter-spacing: 3px; margin-bottom: 14px; }
+.type-emoji { font-size: 1.8rem; margin-bottom: 10px; }
+.type-name { font-size: 1.15rem; font-weight: 900; margin-bottom: 10px; line-height: 1.3; }
+.type-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+.type-example { margin-top: 12px; font-size: 0.8rem; color: rgba(245,197,24,0.7); font-style: italic; border-right: 2px solid rgba(245,197,24,0.3); padding-right: 10px; line-height: 1.6; }
+.type-badge { display: inline-block; margin-top: 10px; font-size: 0.72rem; padding: 3px 10px; border-radius: 100px; border: 1px solid rgba(255,107,0,0.3); color: var(--orange); }
+
+/* ─── EXAMPLES ─── */
+#examples { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.examples-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.example-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; background: var(--card); }
+.example-card:hover { transform: translateY(-4px); border-color: rgba(255,107,0,0.28); }
+.example-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1.5fr; }
+.example-media { height: 200px; overflow: hidden; position: relative; background: #111; }
+.example-card.featured .example-media { height: auto; min-height: 200px; }
+.example-media img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65) saturate(0.65); transition: filter 0.4s, transform 0.4s; }
+.example-card:hover .example-media img { filter: brightness(0.8) saturate(0.85); transform: scale(1.04); }
+.example-type-badge { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); border: 1px solid rgba(255,107,0,0.3); color: var(--orange); font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 100px; }
+.example-body { padding: 20px; }
+.example-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+.example-text { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+.example-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 0.78rem; color: var(--orange); text-decoration: none; font-weight: 700; transition: opacity 0.2s; }
+.example-link:hover { opacity: 0.7; }
+.video-section { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.video-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card); }
+.video-card-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.video-card-icon { font-size: 1.2rem; }
+.video-card-title { font-size: 0.9rem; font-weight: 800; }
+.video-card-type { font-size: 0.75rem; color: var(--orange); font-weight: 700; }
+.video-placeholder { background: #0c0c0c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; aspect-ratio: 16/9; cursor: pointer; transition: background 0.3s; text-decoration: none; }
+.video-placeholder:hover { background: #111; }
+.play-icon { font-size: 3rem; }
+.video-placeholder-text { font-size: 0.82rem; color: var(--muted); font-family: 'Tajawal', sans-serif; }
+
+/* ─── HOW TO DEAL ─── */
+#howtodeal { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.steps-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: center; }
+.steps-intro-text { font-size: 1rem; color: #aaa; line-height: 1.85; }
+.steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.step-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; display: flex; gap: 20px; transition: border-color 0.3s; }
+.step-card:hover { border-color: rgba(255,107,0,0.2); }
+.step-num { font-size: 3rem; font-weight: 900; color: rgba(255,107,0,0.12); line-height: 1; flex-shrink: 0; }
+.step-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+.step-text { font-size: 0.875rem; color: var(--muted); line-height: 1.72; }
+
+/* ─── RESPONSE (لو اتقالك يا حنيوك) ─── */
+#response { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.response-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+.response-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.3s, transform 0.3s; }
+.response-card:hover { border-color: rgba(255,107,0,0.2); transform: translateY(-3px); }
+.response-icon { font-size: 2rem; margin-bottom: 12px; }
+.response-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; color: var(--white); }
+.response-text { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+.response-bubble {
+  margin-top: 28px; background: rgba(255,107,0,0.06); border: 1px solid rgba(255,107,0,0.2);
+  border-radius: 12px; padding: 18px 22px; font-size: 0.95rem; color: var(--white); line-height: 1.75;
+}
+
+/* ─── CAMPAIGN ─── */
+#campaign { padding: 80px 0; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.campaign-inner { display: grid; grid-template-columns: 3fr 2fr; gap: 60px; align-items: center; }
+.campaign-title { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
+.campaign-title .highlight { color: var(--orange); }
+.campaign-desc { color: #aaa; font-size: 1rem; line-height: 1.8; margin-bottom: 28px; }
+.pledge-box { background: rgba(255,107,0,0.06); border: 1px solid rgba(255,107,0,0.2); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+.pledge-box p { font-size: 0.95rem; color: var(--white); line-height: 1.75; }
+.pledge-btn { background: var(--orange); color: white; border: none; border-radius: 10px; padding: 16px 32px; font-family: 'Tajawal', sans-serif; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+.pledge-btn:hover { background: #e05500; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,0,0.25); }
+.pledge-btn.pledged { background: var(--green); }
+.campaign-side { display: flex; flex-direction: column; gap: 16px; }
+.hashtag-box { background: rgba(255,107,0,0.06); border: 1px solid rgba(255,107,0,0.18); border-radius: 14px; padding: 22px; text-align: center; }
+.hashtag { font-size: 1.7rem; font-weight: 900; color: var(--orange); margin-bottom: 6px; }
+.hash-sub { font-size: 0.78rem; color: var(--muted); }
+.ig-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 9px 18px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; color: var(--white); text-decoration: none; font-size: 0.82rem; font-weight: 700; transition: border-color 0.3s, background 0.3s; }
+.ig-link:hover { border-color: #E1306C; background: rgba(225,48,108,0.05); color: #E1306C; }
+
+/* ─── LIBRARY ─── */
+#library { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.library-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+.lib-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-decoration: none; color: inherit; transition: all 0.25s; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+.lib-card:hover { border-color: rgba(255,107,0,0.3); transform: translateY(-3px); background: #111; }
+.lib-card::after { content: '←'; position: absolute; top: 16px; left: 16px; font-size: 1.2rem; color: rgba(255,107,0,0); transition: color 0.25s, transform 0.25s; transform: translateX(5px); }
+.lib-card:hover::after { color: var(--orange); transform: translateX(0); }
+.lib-type { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--orange); }
+.lib-title { font-size: 1rem; font-weight: 800; line-height: 1.4; }
+.lib-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.lib-source { font-size: 0.78rem; color: #555; margin-top: auto; }
+
+/* ─── HALLS ─── */
+#halls { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.halls-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+.hall-side { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.hall-header { padding: 20px 28px; border-bottom: 1px solid var(--border); }
+.hall-shame .hall-header { background: rgba(239,68,68,0.04); }
+.hall-fame .hall-header { background: rgba(34,197,94,0.04); }
+.hall-stag { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px; }
+.hall-shame .hall-stag { color: var(--red); }
+.hall-fame .hall-stag { color: var(--green); }
+.hall-htitle { font-size: 1.4rem; font-weight: 900; }
+.hall-entries { padding: 0 28px; }
+.hentry { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.hentry:last-child { border-bottom: none; }
+.havatar { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; flex-shrink: 0; }
+.hall-shame .havatar { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: var(--red); }
+.hall-fame .havatar { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); color: var(--green); }
+.he-name { font-size: 0.92rem; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+.he-role { font-size: 0.72rem; color: var(--orange); font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+.he-text { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+/* ─── OUTRO ─── */
+#outro { padding: 100px 0; text-align: center; position: relative; overflow: hidden; }
+.outro-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,107,0,0.05) 0%, transparent 70%); }
+.outro-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.outro-label { font-size: 0.75rem; letter-spacing: 4px; color: var(--orange); font-weight: 700; margin-bottom: 20px; }
+.outro-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.25; margin-bottom: 28px; }
+.outro-prayer { font-size: 1.05rem; color: #aaa; line-height: 2; margin-bottom: 32px; border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; background: rgba(255,255,255,0.015); }
+.outro-prayer em { color: var(--gold); font-style: normal; font-weight: 700; }
+.outro-prayer p { margin-bottom: 14px; }
+.outro-prayer p:last-child { margin-bottom: 0; }
+.outro-amen { font-size: 1.8rem; font-weight: 900; color: var(--orange); margin-top: 12px; }
+.outro-sig { font-size: 0.82rem; color: #555; margin-top: 24px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  #origin { grid-template-columns: 1fr; }
+  .origin-img { display: none; }
+  .def-layout { grid-template-columns: 1fr; }
+  .def-quote { position: static; margin-bottom: 24px; }
+  .types-grid { grid-template-columns: 1fr; }
+  .examples-grid { grid-template-columns: 1fr; }
+  .example-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .steps-intro { grid-template-columns: 1fr; }
+  .campaign-inner { grid-template-columns: 1fr; }
+  .library-grid { grid-template-columns: 1fr 1fr; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento-item.wide { grid-column: span 2; }
+  .nav-links { display: none; }
+  .video-section { grid-template-columns: 1fr; }
+  .halls-split { grid-template-columns: 1fr; }
+  .response-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">الحنيكة <span>&</span> سنينها</div>
+    <ul class="nav-links">
+      <li><a href="#quiz">الاختبار</a></li>
+      <li><a href="#origin">أصل الكلمة</a></li>
+      <li><a href="#types">الأنواع</a></li>
+      <li><a href="#examples">أمثلة</a></li>
+      <li><a href="#howtodeal">التعامل</a></li>
+      <li><a href="#campaign">اكسر حنيكتك</a></li>
+      <li><a href="#library">المكتبة</a></li>
+      <li><a href="#halls">القاعات</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">بحث ميداني في الثقافة المصرية</div>
+        <div class="hero-word">الحنيكة<span>وسنينها</span></div>
+        <div class="hero-sub">ظاهرة لطيفة الاسم — خطيرة الأثر</div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num">٦</div><div class="hero-stat-label">أنواع مختلفة</div></div>
+          <div><div class="hero-stat-num">١٣</div><div class="hero-stat-label">مثال حقيقي</div></div>
+          <div><div class="hero-stat-num">١٠</div><div class="hero-stat-label">خطوة للخروج</div></div>
+        </div>
+      </div>
+      <div class="hero-desc">
+        <p>في زمن كله دوشة وكلام كتير... <strong>بقينا نشوف نوع غريب من البشر.</strong></p>
+        <p>ناس بتحب تحشر نفسها في كل حاجة، وتتكلم بثقة تحس معاها إنهم كانوا بيذاكروا مع أينشتاين شخصيًا! ناس دماغها مليانة معلومات نص كم، بس مصممين يوزعوها علينا توزيع.</p>
+        <p>والمصيبة؟ إنهم مش بيحسوا! بالعكس، تلاقيه واقف وبيتكلم وكأنه علامة زمانه.</p>
+        <div class="hero-highlight">
+          الظاهرة دي ليها اسم لطيف بس خطير:<br>
+          <strong>الحنيكة</strong> — ومش هزار ولا حاجة بسيطة. دي شبه مرض اجتماعي انتشر زي النار في الهشيم.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <div class="quiz-header reveal">
+      <div class="section-label">اكتشف نفسك</div>
+      <div class="quiz-title">🧪 اختبار قياس نسبة الحنيكة</div>
+      <div class="quiz-subtitle">٦ مواقف حقيقية من حياتنا اليومية — اختار اللي بيوصف تصرفك الفعلي مش تصرفك المثالي</div>
+    </div>
+    <div class="quiz-wrapper reveal">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div class="quiz-card" id="quizCard"></div>
+      <div class="quiz-nav" id="quizNav">
+        <button class="btn btn-ghost" onclick="quizPrev()" id="quizBack">→ رجوع</button>
+        <span style="font-size:0.82rem;color:var(--muted);" id="quizCounter"></span>
+        <button class="btn btn-primary" onclick="quizNext()" id="quizNext" disabled>التالي ←</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section id="origin">
+  <div class="origin-text reveal">
+    <div class="container" style="max-width:100%">
+      <div class="section-label">١ — أصل الكلمة</div>
+      <div class="big-word">حنيكة 📜</div>
+      <p style="color:#bbb;font-size:1rem;line-height:1.85;margin-bottom:16px;">
+        لما تدور على أصل كلمة "حنيكة"، هتلاقي إنها كلمة قديمة جدًا ومعاها معاني كتير. الجذر اللغوي <strong style="color:var(--gold);">ح / ن / ك</strong> موجود في <strong style="color:var(--gold);">لسان العرب</strong> و<strong style="color:var(--gold);">تاج العروس</strong>، وكان مرتبط بمعنى سقف الحلق — باطن الحنك.
+      </p>
+      <p style="color:#aaa;font-size:0.92rem;line-height:1.8;margin-bottom:16px;">
+        <strong style="color:var(--white);">المعنى القديم — الحكمة:</strong> كان يُقال على الشخص اللي عنده خبرة واسعة في الحياة والسياسة: "محنّك" — يعني الرجل الحكيم اللي اتعلم من التجارب. "أمير محنّك" = لقب شرف للحاكم المجرّب.<br><br>
+        <strong style="color:var(--white);">في عالم الحيوانات:</strong> "ناقة حنيكة" = ناقة قوية جدًا في الأكل. "شاة حنيكة" = خروف شديد ومتميز. الكلمة كانت مدح خالص!
+      </p>
+      <div class="origin-etymology">
+        <strong>التحوّل الكبير:</strong> وسط الشباب المصري على السوشيال ميديا في الـ 2010s، اتقلبت الكلمة 180 درجة — من مدح الحكمة المكتسبة، لسخرية من الكلام الفارغ والفلسفة اللي مالهاش أساس. وظهرت كلمات جديدة: "حنيوك"، "تحنيكة"، "بطل حنيكة يسطا!"
+      </div>
+    </div>
+  </div>
+  <div class="origin-img">
+    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80" alt="كتب عربية قديمة" loading="lazy">
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-label reveal">التطور عبر الزمن</div>
+    <div class="section-title reveal">رحلة الحنيكة عبر الزمن ⏳</div>
+  </div>
+  <div class="timeline-scroll" id="timelineScroll">
+    <div class="timeline-track">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">العصر القديم</div>
+        <div class="tl-text">الحنيكة = قوة وخبرة. "ناقة حنيكة" = ناقة قوية جدًا. "المحنّك" = لقب شرف للحاكم الحكيم</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">العصر الإسلامي</div>
+        <div class="tl-text">في لسان العرب وتاج العروس: "المحنّك" = الرجل الحكيم المجرّب، الأمير ذو الخبرة الواسعة</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">الحديث المبكر</div>
+        <div class="tl-text">الكلمة حافظت على معناها الإيجابي: "فلان محنّك في السياسة" يعني ذو خبرة ودراية</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2010s — السوشيال ميديا</div>
+        <div class="tl-text">التحوّل الكبير! الشباب المصري يستخدمها للسخرية. ظهرت: "حنيوك"، "تحنيكة"، "بطل حنيكة يسطا!"</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2020s — اليوم</div>
+        <div class="tl-text">الحنيكة بقت ظاهرة اجتماعية كاملة — فيديوهات، بودكاستات، ميمز، وبحث جاد لفهم الظاهرة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS -->
+<section id="funfacts">
+  <div class="container">
+    <div class="section-label reveal">حقايق مدهشة</div>
+    <div class="section-title reveal">حقائق ممتعة عن الحنيكة 🤯</div>
+    <div class="bento reveal">
+      <div class="bento-item">
+        <div class="bento-icon">🗺️</div>
+        <div class="bento-text">لما تبحث على جوجل عن "الحنيكة"، هتلاقي قرية اسمها <strong>الحنيكة في محافظة حضرموت</strong> باليمن — عدد سكانها 23 نسمة بس! وفيه قرية تانية بنفس الاسم في محافظة صنعاء — 147 نسمة 😂</div>
+      </div>
+      <div class="bento-item wide">
+        <div class="bento-icon">📺</div>
+        <div class="bento-text">فيديوهات يوتيوب بعنوان "حنيكة فارغة" بتحلل الأفلام والكارتون بأسلوب ساخر. <strong>يحيى عزام</strong> عامل سلسلة كاملة عن الموضوع! وبودكاست <strong>"حنيكة سينمائية فارغة"</strong> بيوزع جوايز الحوانيك السنوية بحماس زايد على حساباتهم! 🏆</div>
+      </div>
+      <div class="bento-item">
+        <div class="bento-icon">📱</div>
+        <div class="bento-text"><strong>#حنيكة</strong> و<strong>#تحنيكة</strong> من الهاشتاجات الأكتر انتشارًا على تويتر المصري — الناس بتستخدمهم للتريقة على الكلام الفارغ والفلسفة الفاضية اللي مالهاش أساس!</div>
+      </div>
+      <div class="bento-item">
+        <div class="bento-icon">📜</div>
+        <div class="bento-text">الكلمة موجودة في الأمثال الشعبية القديمة بمعنى <strong>"الحكمة المكتسبة من التجارب"</strong> — بس دلوقتي معناها اتقلب 180 درجة خالص!</div>
+      </div>
+      <div class="bento-item">
+        <div class="bento-icon">⚠️</div>
+        <div class="bento-text">أخطر نوع: <strong>حنيكة المراهق</strong> — لأن المزاج بيتحكم فيك بدل عقلك، وبتهرب من المسؤولية كل يوم من غير ما تحس</div>
+      </div>
+      <div class="bento-item">
+        <div class="bento-icon">😈</div>
+        <div class="bento-text"><strong>حنيكة إبليس</strong> هي وساوس الشيطان في شكل تحنيكات — تساهل مع الذنوب وتقليل قيمة المعاصي وإيحاء النفس إنها صالحة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section id="definition">
+  <div class="container">
+    <div class="def-layout">
+      <div class="def-quote reveal">
+        الحنيكة = مغالطات منطقية + إرضاء للدماغ العاطفي + <em>ضياع للحق والحقيقة</em>
+      </div>
+      <div class="def-content reveal">
+        <div class="section-label">شرح وتعريف</div>
+        <p>الحنيكة ببساطة هي الفزلكة والفلسفة اللي بتحصل لما دماغك العاطفي يحاول يبرر لنفسه تصرفاته الغلط — سواء قدام عقلك أو قدام الناس — فتقع في دوائر مغالطات منطقية وعواطف متضاربة من غير ما تحس.</p>
+        <div class="def-highlight">
+          <strong>يعني إيه بالبساطة؟</strong><br>
+          بدل ما تعترف بغلطك أو ضعفك، تبدأ تلف وتدور وتطلع مبررات ملهاش لازمة عشان ترتاح نفسيًا — حتى لو الكلام اللي بتقوله مش منطقي خالص.
+        </div>
+        <p>الحنيكة مش هزار ولا حاجة بسيطة — دي شبه مرض اجتماعي بينتشر زي النار في الهشيم. محتاجين نفهمه ونشخّصه صح عشان نقدر ما يعكنش علينا حياتنا!</p>
+        <div class="def-formula">
+          <strong style="color:var(--orange)">المعادلة:</strong><br>
+          حنيكة = مغالطات منطقية + إرضاء للدماغ (النفس) + ضياع للحق والحقيقة
+        </div>
+        <p style="margin-top:20px;">الفرق الأساسي بين الشخص العادي والحنيوك: الأول بيتعلم من أخطائه ويصحح مساره. التاني بيبني مزيد من التبريرات فوق كل غلطة — والأكتر خطورة إنه صادق مع نفسه إنه صح.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <div class="container">
+    <div class="section-label reveal">تصنيف شامل</div>
+    <div class="section-title reveal">أنواع الحنيكة الستة 🗂️</div>
+    <div class="section-sub reveal">كل نوع ليه طعمه الخاص وأثره الخاص — ركّز هتلاقي نفسك أو حد حواليك في واحد أو أكتر!</div>
+    <div class="types-grid reveal">
+
+      <div class="type-card">
+        <div class="type-num">نوع ٠١</div>
+        <div class="type-emoji">💨</div>
+        <div class="type-name">حنيكة فارغة</div>
+        <div class="type-desc">الهري وخلاص! فزلكة وفلسفة في كلام فاضي، بتضيع طاقتك ومجهودك من غير هدف. زي لما تتحاور في موضوع "ليه السماء لونها أزرق بالظبط" وانت أصلًا مش عارف تركّز على امتحانك.</div>
+        <div class="type-example">"يا جماعة بطلوا حنيكة واقروا كتاب!" — تعليق فيسبوك</div>
+        <span class="type-badge">السياق: الترفيه والتحليلات</span>
+      </div>
+
+      <div class="type-card">
+        <div class="type-num">نوع ٠٢</div>
+        <div class="type-emoji">☁️</div>
+        <div class="type-name">حنيكة ملحد</div>
+        <div class="type-desc">فزلكة على المنطق نفسه من غير أي منهجية فكرية. نقاشات دينية أو فلسفية بعبارات مبهمة وزحام كلام على الفاضي — التعليقات اللي هتستهلكك في جدال عقيم لو رديت عليها!</div>
+        <div class="type-example">"الحقيقة مش منطقية! بطل حنيكة" — تعليق يوتيوب</div>
+        <span class="type-badge">السياق: النقاشات الفلسفية</span>
+      </div>
+
+      <div class="type-card">
+        <div class="type-num">نوع ٠٣</div>
+        <div class="type-emoji">🌍</div>
+        <div class="type-name">حنيكة يهود</div>
+        <div class="type-desc">لعب دور الضحية البريئة! التضليل واللف والدوران وإيهام الناس إنك مظلوم وانت خبيث. كلام يبدو مظلوميًا لكنه مليان تزوير للوقائع والتاريخ.</div>
+        <div class="type-example">أكبر مثال حي — شعب محتل بيعمل نفسه ضحية أمام العالم. اسمعوا أغنية "ضحايا" للجوكر وهتفهموا!</div>
+        <span class="type-badge">السياق: الصراعات والخلافات</span>
+      </div>
+
+      <div class="type-card">
+        <div class="type-num">نوع ٠٤</div>
+        <div class="type-emoji">😤</div>
+        <div class="type-name">حنيكة مراهق ⚠️ الأخطر!</div>
+        <div class="type-desc">النسخة البيور من الفزلكة لإقناع نفسك بما يدور في هواك ومزاجك! أمواج المزاج بتتحكم فيك بدل عقلك، والكسل وتعليق الشماعات (الستاندباي!) هما شعارك اليومي.</div>
+        <div class="type-example">"مذاكره ليلة الامتحان مكملتش تلت ساعات... الموضوع مش مستاهل!" 😂</div>
+        <span class="type-badge">السياق: الدراسة والمسؤولية</span>
+      </div>
+
+      <div class="type-card">
+        <div class="type-num">نوع ٠٥</div>
+        <div class="type-emoji">🌀</div>
+        <div class="type-name">حنيكة مدمن</div>
+        <div class="type-desc">حنيكة مرضية — المرض بيدفعك تبرر إدمانك! إنكار المشكلة: "مش مدمن"، الاستسلام للرغبة: "مش قادر أرفض"، اليأس: "مش هقدر أبطل خالص".</div>
+        <div class="type-example">"ما كل الناس بتشرب — هي جات علينا احنا!" / "خربانة خربانة!"</div>
+        <span class="type-badge">السياق: الإدمان والعادات السيئة</span>
+      </div>
+
+      <div class="type-card">
+        <div class="type-num">نوع ٠٦</div>
+        <div class="type-emoji">😈</div>
+        <div class="type-name">حنيكة إبليس</div>
+        <div class="type-desc">وساوس الشيطان في شكل حنيكات — إيحاء النفس إنها صالحة، تساهل مع الذنوب، تقليل قيمة المعاصي. السهر لأذان الفجر وبعدين: "لازم أنام، الجسم محتاج راحة!"</div>
+        <div class="type-example">"ده ذنب صغير، ربنا هيسامحني" / "مش لازم أصلي الفجر، أنا تعبان جدًا"</div>
+        <span class="type-badge">السياق: التسويف الديني</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="examples">
+  <div class="container">
+    <div class="section-label reveal">من الواقع</div>
+    <div class="section-title reveal">أمثلة حقيقية 😂🤓</div>
+    <div class="section-sub reveal">أمثلة موثّقة من السوشيال ميديا والحياة اليومية — مع مثال حقيقي لكل نوع</div>
+
+    <div class="examples-grid reveal">
+
+      <!-- FEATURED -->
+      <div class="example-card featured">
+        <div class="example-media">
+          <img src="https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=800&q=80" alt="سوشيال ميديا" loading="lazy">
+          <div class="example-type-badge">حنيكة فارغة</div>
+        </div>
+        <div class="example-body">
+          <div class="example-title">الحنيكة الفارغة — السوشيال ميديا 📱</div>
+          <div class="example-text">
+            على فيسبوك: <em>"يا جماعة بطلوا حنيكة واقروا كتاب!"</em> — على تويتر: <em>"بطل حنيكة يسطا"</em> بعد ما واحد كتب تغريدة عن سر الكون — وعلى صفحة Studio Akef: <em>"كفاية حنيكة يا معلم!"</em> لحد انتقد فيلم مشهور.
+            <br><br>
+            <strong>يحيى عزام</strong> عامل سلسلة فيديوهات كاملة بعنوان "حنيكة فارغة" بيحلل فيها الأفلام والكارتون بطريقة ساخرة — وبودكاست <strong>"حنيكة سينمائية فارغة"</strong> بيوزع جوائز الحوانيك السنوية!
+          </div>
+          <a class="example-link" href="https://youtu.be/4sofsBV5KIk" target="_blank" rel="noopener">▶ شاهد: حنيكة فارغة — يحيى عزام</a>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-media">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" alt="مذاكرة" loading="lazy">
+          <div class="example-type-badge">حنيكة مراهق ⚠️</div>
+        </div>
+        <div class="example-body">
+          <div class="example-title">كلاسيكية الترم الدراسي 📚</div>
+          <div class="example-text">لما تقول لصاحبك يذاكر الألماني ويقول لك: <em>"يبني أنا في الترم الأول ما امتحنتش الشهر التاني وبفضل جبت ٣٥ من ٤٠، مذاكره ليلة الامتحان بتاعت الترم مكملتش تلت ساعات... الموضوع مش مستاهل!"</em> — نموذج كلاسيكي لحنيكة المراهق في أبهى صورها 😂</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-media">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="شباب" loading="lazy">
+          <div class="example-type-badge">حنيكة مراهق</div>
+        </div>
+        <div class="example-body">
+          <div class="example-title">جروب "عشاق الكرة المصرية" ⚽</div>
+          <div class="example-text">تعليق في الجروب: <em>"ده اللي يقول إن رونالدو هيبط... يا حنيوك!"</em> — بيحاول يقنع الناس برأيه من غير أي دليل أو إحصاء، بالحماس والصراخ بس.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-media">
+          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&q=80" alt="ليل وتفكير" loading="lazy">
+          <div class="example-type-badge">حنيكة إبليس 😈</div>
+        </div>
+        <div class="example-body">
+          <div class="example-title">وساوس الليل المتأخر 🌙</div>
+          <div class="example-text">السهر لأذان الفجر، وبعدين: <em>"أنا تعبان جدًا، الجسم محتاج راحة، صلاة الفجر مش فريضة الليلة دي بالذات... ربنا كريم هيسامحني!"</em> — النموذج المتكامل لحنيكة إبليس اللي بتبرر المعاصي بكل ثقة.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-media">
+          <img src="https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=600&q=80" alt="لحظة ضعف" loading="lazy">
+          <div class="example-type-badge">حنيكة مدمن 🌀</div>
+        </div>
+        <div class="example-body">
+          <div class="example-title">مع النفس في لحظة ضعف 🚬</div>
+          <div class="example-text"><em>"مرة واحدة مش هتضر... وبعدين ما كل الناس بتشرب — هي جات عليا أنا! وبعدين أنا مش مدمن، أنا بس بحب الطعم ده!"</em> — ثالوث حنيكة المدمن الكلاسيكي: إنكار، تبرير، مقارنة.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-media">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=600&q=80" alt="نقاش فكري" loading="lazy">
+          <div class="example-type-badge">حنيكة ملحد ☁️</div>
+        </div>
+        <div class="example-body">
+          <div class="example-title">تعليقات الفيديوهات الدينية 💬</div>
+          <div class="example-text"><em>"الحقيقة النسبية لا تقبل التقنين المنطقي، والوعي الكوني يتجاوز الأطر الميتافيزيقية المحدودة..."</em> — ورد عليه أحد المشتركين: <em>"يا أخي بطل حنيكة يسطا وقول رأيك في جملة واحدة!"</em> 😂</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="video-section reveal">
+      <div class="video-card">
+        <div class="video-card-header">
+          <div class="video-card-icon">▶️</div>
+          <div>
+            <div class="video-card-title">فيديو "حنيكة فارغة" — يحيى عزام</div>
+            <div class="video-card-type">حنيكة فارغة — يوتيوب</div>
+          </div>
+        </div>
+        <a class="video-placeholder" href="https://youtu.be/4sofsBV5KIk" target="_blank" rel="noopener">
+          <div class="play-icon">▶</div>
+          <div class="video-placeholder-text">مشاهدة على يوتيوب</div>
+        </a>
+      </div>
+      <div class="video-card">
+        <div class="video-card-header">
+          <div class="video-card-icon">▶️</div>
+          <div>
+            <div class="video-card-title">بودكاست "حنيكة سينمائية فارغة"</div>
+            <div class="video-card-type">حنيكة فارغة — يوتيوب</div>
+          </div>
+        </div>
+        <a class="video-placeholder" href="https://youtu.be/9Y3ncJwBIJs" target="_blank" rel="noopener">
+          <div class="play-icon">▶</div>
+          <div class="video-placeholder-text">مشاهدة على يوتيوب</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO DEAL -->
+<section id="howtodeal">
+  <div class="container">
+    <div class="section-label reveal">الحل العملي</div>
+    <div class="section-title reveal">إزاي نتعامل مع الحنيكة؟ 🤔💡</div>
+
+    <div class="steps-intro reveal">
+      <div>
+        <p class="steps-intro-text">
+          الحل السحري الأول: <strong style="color:var(--white)">ما تناقشش الحنيوك اللي جواك، ولا تديله فرصة يتحنيك عليك — تتجاهله تمامًا!</strong><br><br>
+          بس لو عايز تشتغل على نفسك بشكل أعمق، هنا عندك ١٠ خطوات عملية من الواقع — مش كلام فاضي.
+        </p>
+      </div>
+      <div>
+        <div class="def-highlight" style="margin:0;">
+          <strong>💡 قاعدة ذهبية:</strong><br>
+          لما تحس بالحنيكة جواك، اعترف بيها أولًا — الاعتراف بالغلط مش دليل ضعف. اللي بيعترف بغلطه ويبطّله — ده أكيد عاقل وراجل.
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">٠١</div>
+        <div>
+          <div class="step-title">اعترف بيها أولًا! 📝</div>
+          <div class="step-text">إذا لقيت نفسك في موقف تحاول تبرر فيه تصرفاتك، اعترف لنفسك إنك بتعمل "تحنيكة"! اعترف: "أيوه، اتحنيكت وقلت كلام فاضي" — الاعتراف دليل نضج مش ضعف.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٢</div>
+        <div>
+          <div class="step-title">اتجنب المغالطات المنطقية ❌</div>
+          <div class="step-text">الحنيكة مبنية على مغالطات عقلية. لو لقيت نفسك بتقول "كل الناس كده" أو "الحاجة دي مش مهمة" — اعرف إنك في طريق الحنيكة! اسأل: هل ده منطقي فعلًا؟</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٣</div>
+        <div>
+          <div class="step-title">سكّت دماغك أولًا ✋🧠</div>
+          <div class="step-text">أول ما تحس بصوت "التبريرات الفاضية" في راسك، قول لنفسك بصوت مسموع أو في سرك: "اسكت!" — مفيش داعي للجدال الداخلي، لأنك بتضيع وقتك في شد الحبل مع نفسك.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٤</div>
+        <div>
+          <div class="step-title">غلّب الفعل على الكلام ✨</div>
+          <div class="step-text">اكسر الحنيكة برد فعل عملي مش كلام: وضوء + صلاة — مذاكرة ولو ٥ دقايق بس — تمارين صغيرة أو صعود درج — شرب مياه وتنفس عميق. الفعل بيكسر الحنيكة على طول.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٥</div>
+        <div>
+          <div class="step-title">خد بالك وقت التعب 🥱</div>
+          <div class="step-text">الحنيكة بتظهر أكتر لما تكون تعبان أو زهقان. لو الحالة دي حصلت: اقعد دقيقة اغمض عينك وفكّر في هدفك، اعمل بريك قصير، ورجّع نشاطك قبل ما ترجع للحنيكة.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٦</div>
+        <div>
+          <div class="step-title">مسؤولية مش مزاج! 🧗</div>
+          <div class="step-text">لما تكون مسؤول عن حاجة، اعترف إنك مش هاتهرب منها وابدأ فورًا. ما تقولش "مش هينفع أبدأ دلوقتي" أو "مش مهم" — لأن ده كله هروب من الحنيكة.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٧</div>
+        <div>
+          <div class="step-title">قول "بطل حنيكة"! 💬</div>
+          <div class="step-text">لو حد حواليك بدأ في سكة الفزلكة أو التكلم بكلام فارغ ومش منطقي، قوله ببساطة: <strong>"بطل حنيكة يسطا!"</strong> — دي مش بس نكتة، بتوضح إنهم دخلوا في "الفلسفة الفاضية".</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٨</div>
+        <div>
+          <div class="step-title">اتوقف عن تبرير الأفعال السيئة 🛑</div>
+          <div class="step-text">لو كنت في مرحلة إدمان أو عندك عادات غير صحية، توقف عن تبرير سلوكك. لما تقول "مش هينفع أوقف"، ده نوع من الحنيكة المدمنة اللي بتغطي على مشكلتك الحقيقية.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٠٩</div>
+        <div>
+          <div class="step-title">احذر من حنيكة إبليس! 😈</div>
+          <div class="step-text">دي من أصعب الحاجات اللي ممكن نواجهها. لما يجيلك: "ده ذنب صغير، ربنا هيسامحني" أو "مش لازم أصلي الفجر — أنا تعبان"، اعرف إنها مجرد تحنيكات من الشيطان!</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">١٠</div>
+        <div>
+          <div class="step-title">خلي عندك يقين وثقة 🙏</div>
+          <div class="step-text">في النهاية، لازم يكون عندك يقين إنك قادر تتعامل مع الحنيكة وتخرج منها مهما كانت. إنت مش وحدك — كلنا بنتعرض لها، والسيطرة عليها بتتعلم بالأفعال مش بالكلام.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSE: لو اتقالك يا حنيوك -->
+<section id="response">
+  <div class="container">
+    <div class="section-label reveal">موقف عملي</div>
+    <div class="section-title reveal">تعمل إيه لو اتقالك "يا حنيوك"؟ 🤗</div>
+    <div class="section-sub reveal">لو اتحنيكت شوية وحد قالك "يا حنيوك!"، ممكن تحس بلسعة بسيطة — بس خد بالك إنها فرصة تتحكم في الموقف</div>
+
+    <div class="response-grid reveal">
+      <div class="response-card">
+        <div class="response-icon">❤️</div>
+        <div class="response-title">ما تاخدهاش على صدرك</div>
+        <div class="response-text">اللي بيقولها غالبًا بيهزر أو بيعاكس دماغه. كلنا عبرنا من مرحلة "أنا عالم في كل حاجة" — الكلمة دي بينهم أحيانًا نوع من المزاح الثقيل مش حكم بعيد المدى.</div>
+      </div>
+      <div class="response-card">
+        <div class="response-icon">📝</div>
+        <div class="response-title">اعترف بحنيكتك!</div>
+        <div class="response-text">خليك صريح مع نفسك: "أيوه، اتحنيكت وقلت كلام فاضي". فكّر في اللي قاله ليك: ليه شكله ماعجبوش كلامك؟ الاعتراف دليل نضج، مش ضعف.</div>
+      </div>
+      <div class="response-card">
+        <div class="response-icon">🤓</div>
+        <div class="response-title">رد بهزار ذكي</div>
+        <div class="response-text">رد عليهم كده بابتسامة: <em>"يعني إيه يا معلم؟ أنا أصلي كنت بحضر قعدة فلسفية!"</em> أو: <em>"شكرًا على الصراحة يا معلم، أنا هبطّل التحنيكة دي من دلوقتي!"</em></div>
+      </div>
+      <div class="response-card">
+        <div class="response-icon">💪</div>
+        <div class="response-title">حوّل الحوار لفعل مفيد</div>
+        <div class="response-text">لو حسيت إن الموقف مش هيريحك، اقترح حاجة مفيدة: <em>"خلاص يا معلم، بدل السخرية دي يلا نراجع شوية مع بعض"</em> — بتكسّر حوار الحنيكة عملي.</div>
+      </div>
+      <div class="response-card">
+        <div class="response-icon">✨</div>
+        <div class="response-title">ذكر الله وسكينة القلب</div>
+        <div class="response-text">لو سمعت الكلمة ولسه منزعج، ردد في سرك: <strong>"سبحان الله وبحمده..."</strong> — ذكر الله بيطرد الإحساس الوحش ويثبّت قلبك ويرجّع تركيزك.</div>
+      </div>
+      <div class="response-card">
+        <div class="response-icon">👊</div>
+        <div class="response-title">خليك واثق في نفسك</div>
+        <div class="response-text">كل واحد بيغلط وبيتحنيك — المهم إنك تعرف ترجع لمسارك. قول لنفسك: <em>"أنا اتعلمت، وهفضل أتعلم"</em> — اليقين بالذات هو أقوى علاج لأي تريقة.</div>
+      </div>
+    </div>
+    <div class="response-bubble reveal">
+      💡 خليك دايمًا فاكر: <strong>اللي بيعترف ويتعلّم من غلطه مش حنيوك... ده فهيم بجد.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section id="campaign">
+  <div class="container">
+    <div class="campaign-inner">
+      <div class="reveal">
+        <div class="section-label">حملة شعبية</div>
+        <div class="campaign-title">اكسر <span class="highlight">حنيكتك</span> النهارده</div>
+        <div class="campaign-desc">
+          مشروع "اكسر الحنيكة" هو حملة توعوية هدفها مساعدة الشباب على التخلص من التحنيكات اليومية — سواء كنت مراهق بتماطل في المذاكرة، أو مدمن سوشيال ميديا، أو شخص بيسوّف في العبادات!
+        </div>
+        <div class="pledge-box">
+          <p>
+            <strong>الخطوة الأولى:</strong> اعترف إن في حنيكة بتعيشها دلوقتي — سواء كانت مع نفسك أو مع الناس. لو قدرت تشوف الحنيكة وتسميها بالاسم، ده نص الانتصار عليها.<br><br>
+            الحنيكة مش عيب طبيعي — دي فرصة للنمو والتطور. كل واحد فينا عنده حنيكة في حتة ما، المهم إننا نعترف بيها ونشتغل على تغييرها بجد مش بالكلام فقط.
+          </p>
+        </div>
+        <button class="pledge-btn" id="pledgeBtn" onclick="takePledge()">✊ أنا بكسر حنيكتي!</button>
+        <div id="pledgeCount" style="margin-top:16px;font-size:0.85rem;color:var(--muted);"></div>
+      </div>
+      <div class="campaign-side reveal">
+        <div class="hashtag-box">
+          <div class="hashtag">#اكسر_حنيكة</div>
+          <div class="hash-sub">استخدم الهاشتاج وشارك موقفك</div>
+          <a href="https://www.instagram.com/el.7anyaka.w.snenha/" target="_blank" class="ig-link">
+            <span>📸</span>
+            <span>@el.7anyaka.w.snenha على إنستاجرام</span>
+          </a>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;">
+          <div style="font-size:3.5rem;font-weight:900;color:var(--orange);line-height:1;" id="campaignNum">٠</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:6px;">شخص كسر حنيكته في هذه الجلسة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library">
+  <div class="container">
+    <div class="section-label reveal">مصادر ومحتوى</div>
+    <div class="section-title reveal">مكتبة الحنيكة 📚</div>
+    <div class="section-sub reveal">كل المصادر والروابط اللي تحتاجها لفهم الظاهرة — في مكان واحد</div>
+
+    <div class="library-grid reveal">
+      <a class="lib-card" href="https://youtu.be/4sofsBV5KIk" target="_blank">
+        <div class="lib-type">يوتيوب — حنيكة فارغة</div>
+        <div class="lib-title">فيديو: "حنيكة فارغة" — يحيى عزام</div>
+        <div class="lib-desc">تحليل كوميدي ساخر لنظريات الكارتون والأفلام بطريقة "حنيكة فارغة"</div>
+        <div class="lib-source">▶ youtube.com</div>
+      </a>
+      <a class="lib-card" href="https://youtu.be/9Y3ncJwBIJs" target="_blank">
+        <div class="lib-type">يوتيوب — حنيكة فارغة</div>
+        <div class="lib-title">بودكاست: "حنيكة سينمائية فارغة"</div>
+        <div class="lib-desc">بودكاست بيوزع جوائز الحوانيك السنوية بحماس زايد في عالم السينما!</div>
+        <div class="lib-source">▶ youtube.com</div>
+      </a>
+      <a class="lib-card" href="https://www.instagram.com/el.7anyaka.w.snenha/" target="_blank">
+        <div class="lib-type">إنستاجرام — حملة اكسر حنيكة</div>
+        <div class="lib-title">صفحة: @el.7anyaka.w.snenha</div>
+        <div class="lib-desc">تابع الحملة على إنستاجرام وشارك بقصتك مع الحنيكة</div>
+        <div class="lib-source">↗ instagram.com</div>
+      </a>
+      <a class="lib-card" href="#" target="_blank">
+        <div class="lib-type">PDF — البحث الكامل</div>
+        <div class="lib-title">بيدياف البحث: الحنيكة وسنينها</div>
+        <div class="lib-desc">النسخة الكاملة من البحث الأكاديمي بصيغة PDF للتحميل</div>
+        <div class="lib-source">↓ تحميل قريبًا</div>
+      </a>
+      <a class="lib-card" href="#" target="_blank">
+        <div class="lib-type">PowerPoint — عرض البحث</div>
+        <div class="lib-title">باور بوينت البحث: الحنيكة وسنينها</div>
+        <div class="lib-desc">العرض التقديمي الكامل للبحث مع الإنفوجرافيكس والإحصاءات</div>
+        <div class="lib-source">↓ تحميل قريبًا</div>
+      </a>
+      <a class="lib-card" href="https://youtu.be/hCJVmmtsSDI" target="_blank">
+        <div class="lib-type">يوتيوب — مرجع</div>
+        <div class="lib-title">أغنية "اهبدي يا أماني"</div>
+        <div class="lib-desc">مرجع للحنيكة الاجتماعية — الهبد والكلام اللي مالهوش أساس في حياتنا</div>
+        <div class="lib-source">▶ youtube.com</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HALLS -->
+<section id="halls">
+  <div class="container">
+    <div class="section-label reveal">القاعتان</div>
+    <div class="section-title reveal">جدار الحنايكة المشهورين وقاعة التعافي 🏛️</div>
+    <div class="halls-split reveal">
+
+      <!-- WALL OF SHAME -->
+      <div class="hall-side hall-shame">
+        <div class="hall-header">
+          <div class="hall-stag">WALL OF SHAME</div>
+          <div class="hall-htitle">👿 جدار الحنايكة</div>
+        </div>
+        <div class="hall-entries">
+          <div class="hentry">
+            <div class="havatar">س</div>
+            <div>
+              <div class="he-name">سيف 👑</div>
+              <div class="he-role">رئيس مجلس إدارة نادي الحنيكة السري</div>
+              <div class="he-text">أكثر شخص متمرس في الحنيكة! عرف تحنيكات المراهقين منذ نعومة أظافره وحفظ تحنيكاتهم عن ظهر قلب. رغم تعافي معظم أصدقائنا، فإنه لا يزال حنيوكًا وتافهًا وبضانًا حتى يومنا هذا! 😂</div>
+            </div>
+          </div>
+          <div class="hentry">
+            <div class="havatar">م</div>
+            <div>
+              <div class="he-name">معاذ 🥸</div>
+              <div class="he-role">العضو الشرفي الجديد</div>
+              <div class="he-text">الشغوف بكل ما هو حنيوك فشخ! انضم للنادي مؤخرًا وأثبت جدارته في فن الحنيكة بامتياز! 🎭</div>
+            </div>
+          </div>
+          <div class="hentry">
+            <div class="havatar">ع</div>
+            <div>
+              <div class="he-name">عبده 💣</div>
+              <div class="he-role">القنبلة المتحنيكة</div>
+              <div class="he-text">تجمعت فيه جميع أنواع التحنيكات! وهو حاليًا يجادل في كونه حنيوكًا بمزيد من التحنيك — وقرر أن يتوقف عن التعليق أصلًا ولا يزال مكابرًا! 🤐</div>
+            </div>
+          </div>
+          <div class="hentry">
+            <div class="havatar">ش</div>
+            <div>
+              <div class="he-name">شحتوت 😈</div>
+              <div class="he-role">سيد الخبث</div>
+              <div class="he-text">لو عصرت كل خبث الدنيا، فإنك لن تصل إلى تلك الدرجة من الخبث والحنيكة على حد سواء! 🐍</div>
+            </div>
+          </div>
+          <div class="hentry">
+            <div class="havatar">ص</div>
+            <div>
+              <div class="he-name">صهيب وعمار وحسن 🎪</div>
+              <div class="he-role">لزقة الهبد</div>
+              <div class="he-text">هؤلاء الفتايين الذين يهبدون في كل شيء وعن كل شيء — يحكون قصص وحواديت خيالية ظانين أن أحدًا يصدقهم! 🎭</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALL OF FAME -->
+      <div class="hall-side hall-fame">
+        <div class="hall-header">
+          <div class="hall-stag">HALL OF FAME</div>
+          <div class="hall-htitle">🏆 قاعة مشاهير التعافي</div>
+        </div>
+        <div class="hall-entries">
+          <div class="hentry">
+            <div class="havatar">👑</div>
+            <div>
+              <div class="he-name">محمد إيهاب زراد</div>
+              <div class="he-role">مؤسس الموقع والمتعافي الأول</div>
+              <div class="he-text">
+                البيئة اللي فيها حنايكة كتير خصوصًا "حنايكة الخانكة" أثرت عليّ في البداية. من أول لما كنا بنضحك على الحنيوك لحد ما بقى في دماغنا إحنا كمان نبرر ونبرر.<br><br>
+                بس الحمد لله، بعد الاعتراف بالمشكلة قدرت أتعافى وأساعد غيري يتعافوا كمان! 💪<br>
+                <span style="color:var(--green);font-weight:700;">✅ متعافي منذ: 6 أشهر</span>
+              </div>
+            </div>
+          </div>
+          <div class="hentry">
+            <div class="havatar">🌟</div>
+            <div>
+              <div class="he-name">انضم لقاعة المجد!</div>
+              <div class="he-role">الكرسي التالي لك</div>
+              <div class="he-text">اعترف بحنيكتك، اشتغل على نفسك بجد، وابعتلنا قصة نجاحك على إنستاجرام. الاعتراف بالمشكلة هو أول خطوة للعلاج — وأنا هنا عشان أساعدك تاخد الخطوة دي! 🙏</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:20px 28px;border-top:1px solid var(--border);margin-top:8px;">
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-style:italic;">"الاعتراف بالمشكلة هو أول خطوة للعلاج. وأنا هنا عشان أساعدك تاخد الخطوة دي!" 🙏</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section id="outro">
+  <div class="outro-bg"></div>
+  <div class="container">
+    <div class="outro-inner reveal">
+      <div class="outro-label">الخاتمة</div>
+      <div class="outro-title">الوضوح مش فظاظة — هو احترام لنفسك وللناس</div>
+      <div class="outro-prayer">
+        <p>الحنيكة دي مش هزار خالص — دي ظاهرة اجتماعية حقيقية بتأثر على علاقاتنا وقراراتنا وتطورنا. ولو سكتنا عليها هيصعب الخروج منها.</p>
+        <p>من أول لما كنا بنضحك على "الحنيوك" لحد ما عرفنا إن في حنيكة فينا كلنا — وإحنا كمان نبرر، ونهرب، ونسوّغ. الفرق إن اللي بيعترف بحنيكته ده أقرب للحل بكتير.</p>
+        <p><em>اللي بيعترف بغلطه ويبطّله — ده أكيد عاقل وراجل.</em></p>
+        <p>ربنا يهدي كل واحد فاكر نفسه أرسطو وهو بيهبد يمين وشمال — اللهم لا تجعلنا من أهل الحنيكة الفارغة ولا تجعل لنا فيها نصيب. اللهم اجعلنا من الذين يستمعون القول فيتبعون أحسنه، واهدِ الحنيوك من حولنا إلى درب الصدق والمسؤولية. واجعل أقوالنا سببًا في الإصلاح لا في الجرح والتنمر.</p>
+        <p>يا رب، ابعدْ عنّا شر الفلسفة الفارغة والكلام الفاضي، وارزقنا صدق النية وطهارة القلوب.</p>
+        <div class="outro-amen">آمين يا رب العالمين 🤲</div>
+      </div>
+      <div class="outro-sig">مشروع الحنيكة وسنينها — بحث ميداني في الثقافة المصرية ❤️✨ | @el.7anyaka.w.snenha</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ JS -->
+<script>
+const questions = [
+  {
+    q: "صاحبك بيشرح ليك نظرية مؤامرة بثقة عالية وكأنه عنده إثبات علمي — إيه ردك؟",
+    opts: [
+      { text: "تسمع وتتهيألك إنه عنده نقطة، ما تردش عشان متعملش مشاكل", score: 2 },
+      { text: "تقوله: 'بطل حنيكة يسطا، فيه علم وفيه أدلة'", score: 0 },
+      { text: "تصمت وتبتسم وجواك تتفق معاه عشان جو", score: 3 },
+      { text: "تسأله: 'عندك مصادر موثوقة على ده؟' بهدوء واحترام", score: 1 },
+    ]
+  },
+  {
+    q: "قررت تقلع عن عادة سيئة، بس بعد يومين لقيت نفسك عايز ترجع — إيه اللي بتقوله لنفسك؟",
+    opts: [
+      { text: "ده ذنب صغير، ربنا رحيم — مرة واحدة مش هتضر", score: 3 },
+      { text: "لأ، اعرف إنك بتحنّك على نفسك وحاول تصمد", score: 0 },
+      { text: "ما كل الناس بتعمل كده، أنا مش وحيد في ده", score: 2 },
+      { text: "اتصل بصاحب يشجعك تكمل في قرارك", score: 1 },
+    ]
+  },
+  {
+    q: "في نقاش ديني على السوشيال ميديا، حد رد عليك برد طويل مبهم مليان كلام فلسفي — إيه موقفك؟",
+    opts: [
+      { text: "ترد بنفس الطريقة وتحاول تهزمه بكلام أكتر وأطول", score: 3 },
+      { text: "تتجاهل الرد لأنه واضح مش هيوصل لنتيجة", score: 1 },
+      { text: "تطلب منه يوضح نقطته الأساسية في جملة واحدة واضحة", score: 0 },
+      { text: "توافق على كل كلامه عشان المشاكل ما تكملش", score: 2 },
+    ]
+  },
+  {
+    q: "عندك امتحان بكرة، بس في فيديوهات كتير عايز تتفرج عليها. إيه اللي هتعمله؟",
+    opts: [
+      { text: "تذاكر الأول وبعدين تتفرج كمكافأة", score: 0 },
+      { text: "تتفرج على فيديو واحد بس وبعدين تذاكر — وفيديو تاني — وتالت...", score: 2 },
+      { text: "تقول لنفسك 'مذاكرة ليلة الامتحان كافية، الموضوع مش مستاهل!'", score: 3 },
+      { text: "تتفرج على الكل وتسهر لآخر الليل وبعدين تتذاكر", score: 2 },
+    ]
+  },
+  {
+    q: "وقت صلاة الفجر، بس انت تعبان جداً ونفسك تكمّل نومك — إيه اللي بيحصل؟",
+    opts: [
+      { text: "تقوم فوراً وتصلي ولو بصعوبة", score: 0 },
+      { text: "تقول لنفسي 'هقوم بعد شوية' وترجع تنام", score: 2 },
+      { text: "تقول 'ربنا هيسامحني، أنا تعبان جداً وجسمي محتاج راحة'", score: 3 },
+      { text: "تضبط منبه تاني بعد ١٥ دقيقة وتحاول", score: 1 },
+    ]
+  },
+  {
+    q: "حد انتقدك في حاجة غلطت فيها فعلاً — إيه ردك؟",
+    opts: [
+      { text: "تعترف بالغلط وتحاول تصلحه", score: 0 },
+      { text: "تدافع عن نفسك بمبررات ضعيفة حتى لو عارف إنك غلط", score: 3 },
+      { text: "تقول 'كل الناس بتغلط، أنا مش وحيد'", score: 2 },
+      { text: "تسمعه وتاخد وقتك تفكر قبل ما تعلق", score: 1 },
+    ]
+  }
+];
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const shuffled = questions.map(q => ({ ...q, opts: shuffleArray(q.opts) }));
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function renderProgress() {
+  document.getElementById('quizProgress').innerHTML = shuffled.map((_, i) =>
+    `<div class="quiz-dot ${i < current ? 'done' : i === current ? 'active' : ''}"></div>`
+  ).join('');
+}
+
+function renderQuestion() {
+  const q = shuffled[current];
+  const labels = ['أ', 'ب', 'ج', 'د'];
+  document.getElementById('quizCard').innerHTML = `
+    <div>
+      <div class="quiz-q-num">سؤال ${current + 1} من ${shuffled.length}</div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((opt, i) => `
+          <button class="quiz-option ${answers[current] === i ? 'selected' : ''}" onclick="selectOpt(${i})">
+            <span class="quiz-option-label">${labels[i]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('quizNext').disabled = answers[current] === null;
+  document.getElementById('quizBack').disabled = current === 0;
+  document.getElementById('quizCounter').textContent = `${current + 1} / ${shuffled.length}`;
+  document.getElementById('quizNext').textContent = current === shuffled.length - 1 ? 'عرض النتيجة ←' : 'التالي ←';
+  renderProgress();
+}
+
+function selectOpt(i) {
+  answers[current] = i;
+  document.querySelectorAll('.quiz-option').forEach((el, idx) => el.classList.toggle('selected', idx === i));
+  document.getElementById('quizNext').disabled = false;
+}
+
+function quizNext() {
+  if (current < shuffled.length - 1) { current++; renderQuestion(); }
+  else showResult();
+}
+
+function quizPrev() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function showResult() {
+  const total = answers.reduce((sum, ans, i) => sum + (ans !== null ? shuffled[i].opts[ans].score : 0), 0);
+  const max = shuffled.length * 3;
+  const pct = Math.round((total / max) * 100);
+
+  let label, desc, color;
+  if (pct <= 20) { label = "مش حنيك خالص 🏆"; desc = "نادر جدًا — أنت من القلة اللي بتواجه الحقيقة بوضوح وبدون مراوغة. استمر!"; color = "#22c55e"; }
+  else if (pct <= 45) { label = "حنيك بدرجة معقولة 🤔"; desc = "عندك ميل للتهرب في بعض المواقف الصعبة — بس أنت واعي بيها وده نص الحل."; color = "#F5C518"; }
+  else if (pct <= 70) { label = "حنيك بجد 😬"; desc = "الحنيكة جزء من استراتيجيتك اليومية — مش بالضرورة قصد، لكنها موجودة وبتأثر عليك."; color = "#f97316"; }
+  else { label = "حنيك محترف 💀"; desc = "بارع في التحايل أو عندك خوف عميق من المواجهة — كلاهما يستحق التأمل والتغيير."; color = "#ef4444"; }
+
+  const C = 2 * Math.PI * 54;
+  document.getElementById('quizCard').innerHTML = `
+    <div class="quiz-result">
+      <div class="result-meter">
+        <svg width="160" height="160" viewBox="0 0 120 120">
+          <circle class="result-circle-bg" cx="60" cy="60" r="54"/>
+          <circle class="result-circle" cx="60" cy="60" r="54" stroke="${color}" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="rCircle"/>
+        </svg>
+        <div class="result-percent">
+          <div class="result-num" id="rNum" style="color:${color}">0%</div>
+          <div class="result-pct">حنيكة</div>
+        </div>
+      </div>
+      <div class="result-label">${label}</div>
+      <div class="result-desc">${desc}</div>
+      <button class="btn btn-ghost" onclick="restartQuiz()" style="margin-top:8px;">× إعادة الاختبار</button>
+    </div>
+  `;
+  setTimeout(() => {
+    document.getElementById('rCircle').style.strokeDashoffset = C - (pct / 100) * C;
+    let n = 0;
+    const iv = setInterval(() => {
+      n = Math.min(n + 2, pct);
+      document.getElementById('rNum').textContent = n + '%';
+      if (n >= pct) clearInterval(iv);
+    }, 28);
+  }, 100);
+  document.querySelector('.quiz-nav').style.display = 'none';
+  document.getElementById('quizProgress').innerHTML = '';
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  document.querySelector('.quiz-nav').style.display = 'flex';
+  renderQuestion();
+}
+
+renderQuestion();
+
+// Campaign pledge
+let pledgeCount = 0;
+function takePledge() {
+  pledgeCount++;
+  const btn = document.getElementById('pledgeBtn');
+  btn.textContent = '✅ تم! بطل حنيكتك 💪';
+  btn.classList.add('pledged');
+  btn.disabled = true;
+  document.getElementById('campaignNum').textContent = pledgeCount;
+  document.getElementById('pledgeCount').textContent = `شكرًا — انضم ${pledgeCount} شخص للحملة في هذه الجلسة!`;
+}
+
+// Timeline drag
+const ts = document.getElementById('timelineScroll');
+let isDown = false, startX, scrollLeft;
+ts.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - ts.offsetLeft; scrollLeft = ts.scrollLeft; });
+ts.addEventListener('mouseleave', () => isDown = false);
+ts.addEventListener('mouseup', () => isDown = false);
+ts.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); ts.scrollLeft = scrollLeft - (e.pageX - ts.offsetLeft - startX); });
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
